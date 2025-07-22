@@ -51,12 +51,16 @@ CREATE DATABASE gestion_diti4;
 ```
 
 ### 2. Configuration de la connexion
-La configuration se trouve dans `src/main/resources/META-INF/persistence.xml` :
-- **URL** : `jdbc:postgresql://localhost:5432/gestion_diti4`
-- **Utilisateur** : ``
-- **Mot de passe** : ``
+Copiez le fichier template et configurez votre connexion :
+```bash
+# Copiez le fichier template
+cp src/main/resources/META-INF/persistence.xml.template src/main/resources/META-INF/persistence.xml
+```
 
-Modifiez ces paramètres selon votre configuration locale.
+Puis modifiez `src/main/resources/META-INF/persistence.xml` avec vos paramètres :
+- **URL** : `jdbc:postgresql://localhost:5432/gestion_diti4`
+- **Utilisateur** : `votre_utilisateur`
+- **Mot de passe** : `votre_mot_de_passe`
 
 ## Installation et démarrage
 
