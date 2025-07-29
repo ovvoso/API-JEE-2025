@@ -1,104 +1,121 @@
-# API DITI4 JEE 2025 - Gestion des Personnes et Patients
+# 🏥 API DITI4 JEE 2025 - Gestion des Personnes et Patients
 
-## Description
-API REST développée en Java EE pour la gestion des personnes et des patients. Cette application utilise JPA/Hibernate pour la persistance des données avec PostgreSQL comme base de données.
+## 📋 Description
 
-## Technologies utilisées
-- **Java 17**
-- **Java EE / Jakarta EE**
-- **JAX-RS** (Jersey) - pour les services REST
-- **JPA / Hibernate** - pour la persistance des données
-- **PostgreSQL** - base de données
-- **Maven** - gestion des dépendances
-- **Lombok** - réduction du code boilerplate
-- **CDI (Contexts and Dependency Injection)**
+API REST complète développée en **Java EE** pour la gestion efficace des personnes et des patients. Cette application API utilise les dernières technologies Java EE avec une architecture moderne basée sur les services REST, la persistance JPA/Hibernate et l'injection de dépendances CDI.
 
-## Structure du projet
+## 🚀 Technologies et Frameworks
+
+### Backend
+- **☕ Java 17**
+- **🔷 Jakarta EE / Java EE** 
+- **🌐 JAX-RS (Jersey 2.35)** 
+- **🗄️ JPA / Hibernate 5.4.9**
+- **🐘 PostgreSQL 42.7.4** 
+- **📦 Maven**
+- **🔧 Lombok 1.18.36** 
+- **💉 CDI (Weld 6.0.0)**
+- **🧪 JUnit 5.11.0** 
+
+### Outils de Développement
+- **📮 Postman** 
+- **🎯 Jersey Jackson** 
+- **🏗️ Apache Tomcat** 
+
+## 🏗️ Architecture du Projet
+
 ```
 src/
 ├── main/
 │   ├── java/
 │   │   └── sn/isi/diti/
-│   │       ├── Model/
-│   │       │   ├── Personne.java
-│   │       │   └── Patient.java
-│   │       ├── Repository/
+│   │       ├── Model/                  
+│   │       │   ├── Personne.java       
+│   │       │   └── Patient.java        
+│   │       ├── Repository/             
 │   │       │   ├── PersonneRepository.java
 │   │       │   └── PatientRepository.java
-│   │       ├── rest/
+│   │       ├── rest/                    
 │   │       │   ├── ApplicationConfig.java
 │   │       │   ├── PersonneRest.java
 │   │       │   └── PatientRest.java
-│   │       └── JPAUtil.java
+│   │       └── JPAUtil.java            
 │   └── resources/
-│       └── META-INF/
-│           ├── persistence.xml
-│           └── beans.xml
+│       ├── META-INF/
+│       │   ├── persistence.xml         
+│       │   ├── persistence.xml.template
+│       │   └── beans.xml              
+│       └── imag/                      
+│           ├── api_img_personnes.png
+│           ├── api_img_personnes_postman.png
+│           ├── api_img_patients.png
+│           └── api_img_patients_postman.png
 ```
 
-## Prérequis
+## 🎯 Fonctionnalités
+
+### ✅ API Personnes
+- **GET** `/api/personnes` - Récupérer toutes les personnes
+- **POST** `/api/personnes` - Créer une nouvelle personne
+- **PUT** `/api/personnes` - Mettre à jour une personne
+- **DELETE** `/api/personnes/{id}` - Supprimer une personne
+
+### ✅ API Patients  
+- **GET** `/api/patients` - Récupérer tous les patients
+- **POST** `/api/patients` - Créer un nouveau patient
+- **PUT** `/api/patients` - Mettre à jour un patient
+- **DELETE** `/api/patients/{id}` - Supprimer un patient
+
+## ⚡ Prérequis
 - **JDK 17** ou supérieur
 - **PostgreSQL** 12+
 - **Maven** 3.6+
 - **Serveur d'application** compatible Java EE (Tomcat, WildFly, etc.)
 
-## Configuration de la base de données
 
-### 1. Installation de PostgreSQL
-Installez PostgreSQL et créez une base de données :
-```sql
-CREATE DATABASE gestion_diti4;
-```
 
-### 2. Configuration de la connexion
-Copiez le fichier template et configurez votre connexion :
-```bash
-# Copiez le fichier template
-cp src/main/resources/META-INF/persistence.xml.template src/main/resources/META-INF/persistence.xml
-```
-
-Puis modifiez `src/main/resources/META-INF/persistence.xml` avec vos paramètres :
-- **URL** : `jdbc:postgresql://localhost:5432/gestion_diti4`
-- **Utilisateur** : `votre_utilisateur`
-- **Mot de passe** : `votre_mot_de_passe`
-
-## Installation et démarrage
-
-### 1. Cloner le projet
-```bash
-git clone <url-du-repo>
-cd api_diti4_jee_2025_2
-```
-
-### 2. Compiler le projet
-```bash
-mvn clean compile
-```
-
-### 3. Packager l'application
-```bash
-mvn clean package
-```
-
-### 4. Déployer
-Déployez le fichier WAR généré (`target/api_diti4_jee_2025_2-1.0-SNAPSHOT.war`) sur votre serveur d'application.
-
-## API Endpoints
+## 🌐 API Endpoints
 
 ### Base URL
 ```
 http://localhost:8080/api_diti4_jee_2025_2/api
 ```
 
-## Fonctionnalités implémentées
-- ✅ CRUD complet pour les entités Personne et Patient
-- ✅ Persistance avec JPA/Hibernate
-- ✅ API REST avec JAX-RS
-- ✅ Configuration CDI
-- ✅ Gestion automatique des transactions
-- ✅ Validation des données avec Lombok
+### Endpoints disponibles
 
-## Tests
+#### **👥 Personnes**
+| Méthode | Endpoint | Description |
+|---------|----------|-------------|
+| `GET` | `/personnes` | Récupérer toutes les personnes |
+| `POST` | `/personnes` | Créer une nouvelle personne |
+| `PUT` | `/personnes` | Mettre à jour une personne |
+| `DELETE` | `/personnes/{id}` | Supprimer une personne |
+
+#### **🏥 Patients** 
+| Méthode | Endpoint | Description |
+|---------|----------|-------------|
+| `GET` | `/patients` | Récupérer tous les patients |
+| `POST` | `/patients` | Créer un nouveau patient |
+| `PUT` | `/patients` | Mettre à jour un patient |
+| `DELETE` | `/patients/{id}` | Supprimer un patient |
+
+### 📸 Captures d'écran des tests
+
+#### **API Personnes**
+![API Personnes - Interface](src/main/resources/imag/api_img_personnes.png)
+*Interface de gestion des personnes*
+
+![API Personnes - Tests Postman](src/main/resources/imag/api_img_personnes_postman.png)
+*Tests Postman pour l'API Personnes*
+
+#### **API Patients**
+![API Patients - Interface](src/main/resources/imag/api_img_patients.png)
+*Interface de gestion des patients*
+
+![API Patients - Tests Postman](src/main/resources/imag/api_img_patients_postman.png)
+*Tests Postman pour l'API Patients*
+
+## 🔍 Exemples d'utilisation
 
 ### Test avec curl
 ```bash
@@ -109,30 +126,75 @@ curl -X GET http://localhost:8080/api_diti4_jee_2025_2/api/personnes
 curl -X POST http://localhost:8080/api_diti4_jee_2025_2/api/personnes \
   -H "Content-Type: application/json" \
   -d '{"nom":"Test","prenom":"User","age":25}'
+
+# Récupérer tous les patients
+curl -X GET http://localhost:8080/api_diti4_jee_2025_2/api/patients
+
+# Ajouter un patient
+curl -X POST http://localhost:8080/api_diti4_jee_2025_2/api/patients \
+  -H "Content-Type: application/json" \
+  -d '{"nom":"Dupont","prenom":"Jean","age":45,"sexe":"M","telephone":"123456789","maladie":"Grippe"}'
 ```
 
-## Contribution
-1. Fork le projet
-2. Créez une branche pour votre fonctionnalité (`git checkout -b feature/nouvelle-fonctionnalite`)
-3. Committez vos changements (`git commit -am 'Ajout d'une nouvelle fonctionnalité'`)
-4. Poussez vers la branche (`git push origin feature/nouvelle-fonctionnalite`)
-5. Créez une Pull Request
+### Test avec Postman
+1. **Importez la collection** des endpoints dans Postman
+2. **Configurez l'environnement** avec la base URL : `http://localhost:8080/api_diti4_jee_2025_2/api`
+3. **Testez chaque endpoint** comme montré dans les captures d'écran
 
-## Licence
-Ce projet est sous licence MIT.
+## 🏭 Architecture Technique
+
+### **Modèle de données**
+- **Personne** : Entité de base avec `id`, `nom`, `prenom`, `age`
+- **Patient** : Extension avec `sexe`, `telephone`, `maladie`
+
+### **Couches applicatives**
+1. **Model** - Entités JPA avec annotations Lombok
+2. **Repository** - Couche d'accès aux données avec JPA
+3. **REST** - Contrôleurs JAX-RS pour l'exposition des services
+4. **Configuration** - CDI et JPA setup
+
+### **Sécurité**
+- Configuration des données sensibles via template
+- Exclusion des fichiers de configuration du versioning
+
+## 🤝 Contribution
+1. **Fork** le projet
+2. **Créez une branche** pour votre fonctionnalité (`git checkout -b feature/nouvelle-fonctionnalite`)
+3. **Committez** vos changements (`git commit -am 'Ajout d'une nouvelle fonctionnalité'`)
+4. **Poussez** vers la branche (`git push origin feature/nouvelle-fonctionnalite`)
+5. **Créez une Pull Request**
+
+## 📄 Licence
+Ce projet est sous licence **MIT**.
 
 ## 👨‍💻 Auteur
 
-**Thierno Maadjou Sow**
+<div align="center">
 
-- 📧 Email: thiernomaadjous@gmail.com
-- 💼 LinkedIn: [Thierno Maadjou Sow](www.linkedin.com/in/sow-thierno-maadjou-developpeur)
-- 🌐 GitHub: [ThiernoMaadjou](https://github.com/ThiernoMaadjou)
+### **Thierno Maadjou Sow**
+*Développeur Java EE & Architecte API*
 
-## 📞 Contact
+- 📧 Email: [thiernomaadjous@gmail.com]
+- 💼 LinkedIn: [Thierno Maadjou Sow](https://www.linkedin.com/feed/?trk=hb_signin)
+- 🌐 GitHub: [ThiernoMaadjou](https://github.com/ovvoso)
 
-Pour toute question ou suggestion concernant ce projet, n'hésitez pas à me contacter!
+</div>
+
+## 📞 Support & Contact
+
+Pour toute question, suggestion ou support technique concernant ce projet, n'hésitez pas à :
+- 📧 **M'envoyer un email** : thiernomaadjous@gmail.com
+- 💼 **Me contacter sur LinkedIn** pour des discussions professionnelles
+- 🐛 **Ouvrir une issue** sur GitHub pour les bugs ou améliorations
 
 ---
 
-⭐ Si ce projet vous a été utile, n'hésitez pas à lui mettre une étoile sur GitHub!
+<div align="center">
+
+### ⭐ Si ce projet vous a été utile, n'hésitez pas à lui mettre une étoile sur GitHub!
+
+**🚀 API REST Java EE - Prête pour la production**
+
+*Développé avec ❤️ par [Thierno Maadjou Sow](https://github.com/ThiernoMaadjou)*
+
+</div>
